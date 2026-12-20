@@ -23,9 +23,7 @@ class DataTransformation:
         self.data_transformation_config= DataTransformationConfig()
 
     def get_data_transformer_object(self):
-        ''' This function is responsible for dataa transformation'''
-
-
+        ''' This function is responsible for data transformation'''
 
         try:
             numerical_columns= ["writing_score","reading_score"]
@@ -47,10 +45,11 @@ class DataTransformation:
                 steps=[
                     ("imputer", SimpleImputer(strategy="most_frequent")),
                     ("One_hot_encoder", OneHotEncoder()),
+                    ("scaler", StandardScaler(with_mean=False))
                 ]
             )
-            logging.info("Categorical columns standard scaling completed")
-            logging.info("Categorical columns encoding completed")
+            logging.info(f"Categorical columns: {categorical_columns}")
+            logging.info(f"Numerical columns: {numerical_columns}")
 
             preprocessor= ColumnTransformer(
                 [
